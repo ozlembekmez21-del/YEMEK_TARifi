@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarif Sitesi – Yemek Tarifi Paylaşım ve Malzeme Arama</title>
+<style>
+:root{--g:#2f5d3a;--bg:#faf8f4;--tx:#222;--kart:#fff;--cizgi:#ddd}
+@media (prefers-color-scheme:dark){:root{--bg:#161a17;--tx:#e8ece9;--kart:#1f2521;--cizgi:#34403a;--g:#6fbf84}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+.kap{max-width:920px;margin:0 auto;padding:0 18px}
+.hero{padding:56px 0 36px;text-align:center}.hero h1{font-size:2.2rem;margin:0 0 10px}
+.hero p{max-width:620px;margin:0 auto 22px}
+.d{display:inline-block;padding:10px 20px;border-radius:8px;background:var(--g);color:#fff;text-decoration:none;margin:4px}
+.d.i{background:transparent;color:var(--g);border:1px solid var(--g)}
+@media (prefers-color-scheme:dark){.d{color:#10200f}}
+h2{margin:40px 0 14px}
+.izgara{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:10px;padding:16px}.kart h3{margin:0 0 6px}
+.etiket{display:inline-block;border:1px solid var(--cizgi);border-radius:14px;padding:2px 12px;margin:3px;font-size:.9rem}
+.sema{overflow-x:auto}pre{background:var(--kart);border:1px solid var(--cizgi);border-radius:10px;padding:14px;font-size:.9rem;margin:0}
+.ekran img{width:100%;border:1px solid var(--cizgi);border-radius:8px;display:block}
+.ekran figure{margin:0}.ekran figcaption{font-size:.9rem;margin-top:4px;opacity:.8}
+footer{padding:30px 0 40px;text-align:center;font-size:.9rem;opacity:.8}
+a{color:var(--g)}
+</style>
+</head>
+<body>
+<header class="hero kap">
+  <h1>Tarif Sitesi</h1>
+  <p>Yemek tarifi paylaşım ve malzeme arama sitesi. Elinizdeki malzemeleri seçin, yapabileceğiniz tarifleri kalori bilgisiyle birlikte görün ve beğendiklerinizi favorilerinize ekleyin.</p>
+  <a class="d" id="demo" href="#">Canlı demo</a>
+  <a class="d i" href="https://github.com/ozlembekmez21-del/YEMEK_TARifi">GitHub reposu</a>
+</header>
+
+<main class="kap">
+  <h2>Özellikler</h2>
+  <div class="izgara">
+    <div class="kart"><h3>Malzemeye göre arama</h3><p>Elinizdeki malzemeleri işaretleyin; tarifler eşleşme oranına göre sıralanır veya yalnızca eksiksiz yapılabilenler listelenir.</p></div>
+    <div class="kart"><h3>Kalori bilgisi</h3><p>Malzeme gramı ve 100 g kalorisinden toplam ve porsiyon başına kalori hesaplanır; listede üst kalori sınırı belirlenebilir.</p></div>
+    <div class="kart"><h3>Favoriler</h3><p>Giriş yapan kullanıcılar tarifleri favorilerine ekler, çıkarır ve kendi listesini görür.</p></div>
+    <div class="kart"><h3>Tarif paylaşımı</h3><p>Kullanıcılar tarif ekler, düzenler ve siler. Listede olmayan malzeme tarif formundan eklenebilir.</p></div>
+    <div class="kart"><h3>Roller ve yönetim</h3><p>Admin ve kullanıcı rolleri; admin kullanıcıları, malzemeleri ve tüm tarifleri yönetir.</p></div>
+    <div class="kart"><h3>Güvenlik</h3><p>PDO prepared statements, <code>htmlspecialchars()</code>, <code>password_hash()</code>, CSRF jetonu ve sunucu tarafı doğrulama.</p></div>
+  </div>
+
+  <h2>Teknolojiler</h2>
+  <p><span class="etiket">PHP 8</span><span class="etiket">PDO</span><span class="etiket">MySQL</span><span class="etiket">Oturum (SESSION)</span><span class="etiket">HTML / CSS</span></p>
+
+  <h2>Veritabanı tasarımı</h2>
+  <div class="sema"><pre>kullanicilar (id, kullanici_adi, email, sifre, rol)
+    │ 1
+    ├──── N  tarifler (id, kullanici_id, baslik, aciklama, yapilis, porsiyon, sure)
+    │            │ N
+    │            └── N  tarif_malzemeler (tarif_id, malzeme_id, gram)  ── N ── 1  malzemeler (id, ad, kalori_100g)
+    │ N
+    └──── favoriler (kullanici_id, tarif_id)  ── N ── 1  tarifler</pre></div>
+
+  <h2>Ekran görüntüleri</h2>
+  <div class="izgara ekran">
+    <figure><img src="liste.png" alt="Tarif listesi ve filtre" onerror="this.closest('figure').style.display='none'"><figcaption>Tarif listesi ve filtre</figcaption></figure>
+    <figure><img src="detay.png" alt="Tarif detayı" onerror="this.closest('figure').style.display='none'"><figcaption>Tarif detayı</figcaption></figure>
+    <figure><img src="form.png" alt="Tarif ekleme formu" onerror="this.closest('figure').style.display='none'"><figcaption>Tarif ekleme formu</figcaption></figure>
+    <figure><img src="admin.png" alt="Admin paneli" onerror="this.closest('figure').style.display='none'"><figcaption>Admin paneli</figcaption></figure>
+  </div>
+
+  <h2>Kurulum</h2>
+  <div class="kart">
+    <ol>
+      <li>Projeyi PHP destekli bir sunucuya kopyalayın (PHP 8.0+, MySQL/MariaDB).</li>
+      <li><code>database.sql</code> dosyasını phpMyAdmin ile içe aktarın.</li>
+      <li><code>config/db.php</code> içinde veritabanı bilgilerini düzenleyin.</li>
+      <li>Tarayıcıdan sitenin adresini açın.</li>
+    </ol>
+    <p>Ayrıntılar için repodaki <a href="https://github.com/ozlembekmez21-del/YEMEK_TARifi#readme">README</a> dosyasına bakın.</p>
+  </div>
+</main>
+
+<footer>Bu sayfa statik bir tanıtım sayfasıdır; uygulamanın kendisi PHP ve MySQL gerektirir.</footer>
+<script>
+// Canlı demo adresi girilmediyse düğmeyi gizle.
+var d = document.getElementById('demo');
+if (d.getAttribute('href') === '#') d.style.display = 'none';
+</script>
+</body>
+</html>
