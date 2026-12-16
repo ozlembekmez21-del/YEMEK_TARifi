@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarif Sitesi – Malzemene Göre Tarif Bul</title>
+<style>
+:root{--g:#2f5d3a;--g2:#3f8a55;--bg:#faf6ee;--tx:#222;--kart:#fff;--cizgi:#e2dccd;--vurgu:#e3f1e5;--rs2:#f6e3b8;--golge:0 6px 18px #2f5d3a1f}
+@media (prefers-color-scheme:dark){:root{--g:#7fcf93;--g2:#5fb577;--bg:#121613;--tx:#e8ece9;--kart:#1c231e;--cizgi:#34403a;--vurgu:#24382a;--rs2:#3b3a22;--golge:0 6px 18px #0008}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",sans-serif;background:var(--bg);color:var(--tx)}
+.kap{max-width:980px;margin:0 auto;padding:0 16px}a{color:var(--g)}
+.hero{background:linear-gradient(135deg,#1f4a2c,#3f8a55 58%,#e7a93f);color:#fff;padding:56px 0 78px;text-align:center;position:relative;overflow:hidden;border-radius:0 0 44px 44px}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:#ffffff14}
+.hero::before{width:320px;height:320px;left:-90px;top:-120px}.hero::after{width:240px;height:240px;right:-60px;bottom:-110px}
+.hero .kap{position:relative;z-index:1}
+.rozet{display:inline-block;background:#ffffff26;border:1px solid #ffffff55;border-radius:20px;padding:4px 16px;margin-bottom:14px;font-size:.95rem}
+.hero h1{margin:0 0 10px;font-size:clamp(2.2rem,7vw,3.5rem);letter-spacing:-.5px}
+.hero p{margin:0 auto 22px;max-width:580px;font-size:1.08rem;opacity:.95}
+.istat{display:flex;justify-content:center;gap:12px;margin-top:28px;flex-wrap:wrap}
+.istat div{background:#ffffff24;border:1px solid #ffffff33;border-radius:14px;padding:10px 22px}
+.istat b{display:block;font-size:1.45rem;line-height:1.2}.istat span{font-size:.85rem;opacity:.9}
+.d{display:inline-block;padding:9px 20px;border-radius:10px;background:var(--g);color:var(--bg);text-decoration:none;border:0;font:inherit;font-weight:600;cursor:pointer;box-shadow:var(--golge);transition:transform .15s,box-shadow .15s}
+.d:hover{transform:translateY(-2px)}.d:focus-visible,.chip:focus-visible,.fav:focus-visible,input:focus-visible{outline:3px solid #e7a93f;outline-offset:2px}
+.d.i{background:transparent;color:var(--g);border:1px solid var(--g);box-shadow:none}
+.d.beyaz{background:#fff;color:#1f4a2c}.d.cerceve{background:transparent;color:#fff;border:1px solid #fff;box-shadow:none}
+h2{margin:40px 0 14px;padding-left:12px;border-left:5px solid #e7a93f;font-size:1.5rem}
+#demo{margin-top:-30px}
+.kutu,.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:16px;box-shadow:var(--golge)}
+.sat{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=search],input[type=number]{padding:10px 12px;border:1px solid var(--cizgi);border-radius:10px;font:inherit;background:var(--bg);color:var(--tx)}
+.chip{border:1px solid var(--cizgi);background:var(--bg);color:var(--tx);border-radius:20px;padding:5px 14px;margin:3px;font:inherit;cursor:pointer;transition:transform .12s,background .12s}
+.chip:hover{transform:translateY(-1px);border-color:var(--g)}
+.chip[aria-pressed=true]{background:linear-gradient(135deg,var(--g),var(--g2));color:var(--bg);border-color:var(--g);font-weight:600}
+.izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:16px}
+.izgara .kart{animation:gir .4s both;transition:transform .2s,box-shadow .2s}
+.izgara .kart:hover{transform:translateY(-5px);box-shadow:0 14px 28px #2f5d3a33}
+@keyframes gir{from{opacity:0;transform:translateY(10px)}}
+.rs{height:92px;border-radius:12px;display:grid;place-items:center;font-size:2.8rem;background:linear-gradient(135deg,var(--vurgu),var(--rs2));margin-bottom:12px}
+.kart h3{margin:0 0 4px;font-size:1.2rem}
+.et{display:inline-block;border:1px solid var(--cizgi);border-radius:14px;padding:1px 10px;margin:2px 3px 2px 0;font-size:.85rem;background:var(--bg)}
+.et.v{background:var(--vurgu);border-color:var(--g2);font-weight:600}
+.kart .sat{margin-top:10px}.kucuk{padding:6px 14px;font-size:.9rem}
+.fav{background:transparent;border:1px solid var(--cizgi);border-radius:10px;cursor:pointer;font:inherit;padding:6px 12px;color:var(--tx);transition:background .12s}
+.fav[aria-pressed=true]{background:var(--vurgu);border-color:var(--g2);font-weight:600}
+dialog{max-width:540px;width:92%;border:1px solid var(--cizgi);border-radius:18px;background:var(--kart);color:var(--tx);padding:22px;box-shadow:0 20px 50px #0006}
+dialog::backdrop{background:#0009;backdrop-filter:blur(3px)}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:6px;border-bottom:1px solid var(--cizgi)}
+.not{font-size:.9rem;opacity:.85}
+.ekran{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.ekran img{width:100%;border:1px solid var(--cizgi);border-radius:12px;display:block;box-shadow:var(--golge)}
+ul.oz{padding-left:20px}footer{text-align:center;padding:34px 0 44px;font-size:.9rem;opacity:.8}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="kap">
+  <span class="rozet">🍽️ Malzemene göre tarif bul</span>
+  <h1>Tarif Sitesi</h1>
+  <p>Elindeki malzemeleri seç, yapabileceğin tarifleri kalori bilgisiyle gör, beğendiklerini favorilerine ekle.</p>
+  <div class="sat" style="justify-content:center">
+    <a class="d beyaz" href="#demo">Denemeye başla</a>
+    <a class="d cerceve" href="https://github.com/ozlembekmez21-del/YEMEK_TARifi">GitHub reposu</a>
+  </div>
+  <div class="istat"><div><b>8</b><span>örnek tarif</span></div><div><b>14</b><span>malzeme</span></div><div><b>kcal</b><span>porsiyon başına</span></div></div>
+</div></header>
+
+<main class="kap">
+<h2 id="demo">Tarif bul</h2>
+<div class="kutu">
+  <div class="sat">
+    <input type="search" id="q" placeholder="Tarif adı ara" style="flex:2;min-width:160px">
+    <input type="number" id="maks" min="0" placeholder="Maks. kcal / porsiyon" style="flex:1;min-width:170px">
+  </div>
+  <p style="margin:12px 0 2px"><strong>Elimdeki malzemeler</strong></p>
+  <div id="chips"></div>
+  <div class="sat" style="margin-top:8px">
+    <label><input type="radio" name="mod" value="any" checked> En az biri uyanlar (en uygun üstte)</label>
+    <label><input type="radio" name="mod" value="tam"> Yalnızca elimdekilerle yapılabilenler</label>
+    <label><input type="checkbox" id="sadeceFav"> Sadece favorilerim</label>
+    <button class="d i kucuk" id="temizle" type="button">Temizle</button>
+  </div>
+</div>
+<p class="not" id="sayac" aria-live="polite"></p>
+<div class="izgara" id="liste"></div>
+<p class="not">Bu bölüm tarayıcıda çalışan bir demodur; favoriler yalnızca bu tarayıcıda saklanır. Giriş, tarif paylaşma ve yönetim özellikleri PHP + MySQL sürümündedir.</p>
+
+<h2>Gerçek proje (PHP + MySQL)</h2>
+<div class="kart">
+  <ul class="oz">
+    <li>Kullanıcı girişi, Admin / Kullanıcı rolleri, <code>password_hash()</code> ile güvenli şifreler</li>
+    <li>Tarif ekleme, listeleme, güncelleme, silme (CRUD) ve malzeme yönetimi</li>
+    <li>PDO prepared statements, XSS ve CSRF koruması, form doğrulama</li>
+    <li>5 ilişkili tablo: kullanıcılar, tarifler, malzemeler, tarif_malzemeler, favoriler</li>
+  </ul>
+  <p>Kurulum için <a href="https://github.com/ozlembekmez21-del/YEMEK_TARifi#readme">README</a> dosyasına bakın: <code>database.sql</code> dosyasını phpMyAdmin'e aktarın ve projeyi XAMPP <code>htdocs</code> klasörüne koyun.</p>
+</div>
+
+<h2>Ekran görüntüleri</h2>
+<div class="ekran">
+  <img src="liste.png" alt="Tarif listesi" onerror="this.remove()">
+  <img src="detay.png" alt="Tarif detayı" onerror="this.remove()">
+  <img src="form.png" alt="Tarif ekleme formu" onerror="this.remove()">
+  <img src="admin.png" alt="Admin paneli" onerror="this.remove()">
+</div>
+</main>
+<footer>Tarif Sitesi · PHP, PDO, MySQL</footer>
+
+<dialog id="dlg"><div id="dlgIc"></div><p><button class="d" id="kapat" type="button">Kapat</button></p></dialog>
+
+<script>
+var KCAL={'Yumurta':143,'Domates':18,'Soğan':40,'Zeytinyağı':884,'Un':364,'Süt':61,'Tavuk göğsü':165,'Pirinç':360,'Makarna':371,'Beyaz peynir':264,'Patates':77,'Kırmızı mercimek':352,'Salça':82,'Biber':31};
+var R=[
+{id:1,ad:'Menemen',a:'Kahvaltıların klasiği.',s:15,p:2,m:[['Yumurta',150],['Domates',200],['Biber',80],['Zeytinyağı',15]],y:'Biberi zeytinyağında kavurun. Domatesleri ekleyip suyunu çekene kadar pişirin. Yumurtaları kırıp hafifçe karıştırarak pişirin.'},
+{id:2,ad:'Mercimek çorbası',a:'Doyurucu ve hafif.',s:35,p:4,m:[['Kırmızı mercimek',150],['Soğan',80],['Patates',100],['Zeytinyağı',20],['Salça',15]],y:'Soğan, patates ve salçayı yağda kavurun. Mercimeği ve 6 su bardağı suyu ekleyip yumuşayana kadar pişirin, blenderdan geçirin.'},
+{id:3,ad:'Tavuklu pilav',a:'Pratik ana yemek.',s:40,p:3,m:[['Tavuk göğsü',300],['Pirinç',200],['Zeytinyağı',15],['Soğan',60]],y:'Tavuğu küp doğrayıp soğanla kavurun. Yıkanmış pirinci ekleyin, 2 kat sıcak suyla kısık ateşte demlendirin.'},
+{id:4,ad:'Peynirli makarna',a:'Hızlı akşam yemeği.',s:20,p:3,m:[['Makarna',250],['Beyaz peynir',120],['Süt',100]],y:'Makarnayı haşlayıp süzün. Süt ve ezilmiş peynirle düşük ateşte karıştırarak sosu oluşturun.'},
+{id:5,ad:'Patatesli omlet',a:'Doyurucu kahvaltı.',s:20,p:2,m:[['Yumurta',200],['Patates',200],['Soğan',50],['Zeytinyağı',15]],y:'Patates ve soğanı yağda yumuşayana kadar kavurun. Çırpılmış yumurtayı ekleyip iki yüzünü de pişirin.'},
+{id:6,ad:'Domatesli makarna',a:'Sade ve lezzetli.',s:25,p:3,m:[['Makarna',250],['Domates',300],['Soğan',50],['Zeytinyağı',20],['Salça',15]],y:'Soğan ve salçayı kavurun, rendelenmiş domatesi ekleyip sos kıvamına gelene kadar pişirin. Haşlanmış makarnayla karıştırın.'},
+{id:7,ad:'Peynirli omlet',a:'Beş dakikada hazır.',s:10,p:2,m:[['Yumurta',200],['Beyaz peynir',60],['Zeytinyağı',10]],y:'Yumurtaları çırpıp yağlı tavaya dökün. Üzerine ezilmiş peyniri serpip katlayın.'},
+{id:8,ad:'Pankek',a:'Tatlı kahvaltı.',s:20,p:3,m:[['Un',150],['Süt',200],['Yumurta',100]],y:'Tüm malzemeleri çırpıp pürüzsüz bir hamur yapın. Yağlı tavada küçük kepçelerle iki yüzünü de pişirin.'}
+];
+R.forEach(function(r){r.k=r.m.reduce(function(t,x){return t+x[1]*KCAL[x[0]]/100},0);r.kp=r.k/r.p});
+var sec=new Set(), fav=new Set();
+try{fav=new Set(JSON.parse(localStorage.getItem('tarifFav')||'[]'))}catch(e){}
+function kaydet(){try{localStorage.setItem('tarifFav',JSON.stringify(Array.from(fav)))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var EM={1:'🍳',2:'🥣',3:'🍗',4:'🍝',5:'🥔',6:'🍅',7:'🧀',8:'🥞'};
+var $=function(i){return document.getElementById(i)};
+var chips=$('chips');
+Object.keys(KCAL).sort(function(a,b){return a.localeCompare(b,'tr')}).forEach(function(n){
+  var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=n;b.setAttribute('aria-pressed','false');
+  b.onclick=function(){if(sec.has(n))sec.delete(n);else sec.add(n);b.setAttribute('aria-pressed',sec.has(n));ciz()};
+  chips.appendChild(b)});
+function ciz(){
+  var q=$('q').value.trim().toLocaleLowerCase('tr'),maks=parseInt($('maks').value)||0;
+  var tam=document.querySelector('input[name=mod]:checked').value==='tam',sf=$('sadeceFav').checked;
+  var L=R.map(function(r){var e=r.m.filter(function(x){return sec.has(x[0])}).length;return {r:r,e:e,t:r.m.length}})
+   .filter(function(o){
+     if(q&&o.r.ad.toLocaleLowerCase('tr').indexOf(q)<0)return false;
+     if(maks&&o.r.kp>maks)return false;
+     if(sf&&!fav.has(o.r.id))return false;
+     if(sec.size)return tam?o.e===o.t:o.e>0;return true})
+   .sort(function(a,b){return sec.size?(b.e/b.t-a.e/a.t):a.r.id-b.r.id});
+  $('sayac').textContent=L.length+' tarif bulundu';
+  $('liste').innerHTML=L.length?L.map(function(o){var r=o.r,f=fav.has(r.id);
+    return '<div class="kart"><div class="rs" aria-hidden="true">'+EM[r.id]+'</div><h3>'+esc(r.ad)+'</h3><div>'+esc(r.a)+'</div>'+
+    '<span class="et">'+Math.round(r.kp)+' kcal / porsiyon</span><span class="et">'+r.s+' dk</span><span class="et">'+r.p+' kişilik</span>'+
+    (sec.size?'<span class="et v">'+o.e+'/'+o.t+' malzeme elinde</span>':'')+
+    '<div class="sat"><button class="d kucuk" data-d="'+r.id+'">Tarifi gör</button>'+
+    '<button class="fav" data-f="'+r.id+'" aria-pressed="'+f+'">'+(f?'★ Favoride':'☆ Favorile')+'</button></div></div>'}).join('')
+    :'<p>Bu kriterlere uyan tarif bulunamadı. Filtreleri gevşetmeyi deneyin.</p>'}
+$('liste').addEventListener('click',function(e){
+  var d=e.target.getAttribute('data-d'),f=e.target.getAttribute('data-f');
+  if(f){f=+f;if(fav.has(f))fav.delete(f);else fav.add(f);kaydet();ciz()}
+  if(d){var r=R.filter(function(x){return x.id==d})[0];
+    $('dlgIc').innerHTML='<h2 style="margin-top:0">'+esc(r.ad)+'</h2><p>'+Math.round(r.kp)+' kcal / porsiyon · toplam '+Math.round(r.k)+' kcal · '+r.p+' kişilik · '+r.s+' dk</p>'+
+    '<table><tr><th>Malzeme</th><th>Miktar</th><th>Kalori</th></tr>'+r.m.map(function(x){return '<tr><td>'+esc(x[0])+'</td><td>'+x[1]+' g</td><td>'+Math.round(x[1]*KCAL[x[0]]/100)+' kcal</td></tr>'}).join('')+'</table>'+
+    '<h3>Yapılışı</h3><p>'+esc(r.y)+'</p>';$('dlg').showModal()}});
+$('kapat').onclick=function(){$('dlg').close()};
+['q','maks','sadeceFav'].forEach(function(i){$(i).addEventListener('input',ciz)});
+document.querySelectorAll('input[name=mod]').forEach(function(x){x.addEventListener('change',ciz)});
+$('temizle').onclick=function(){sec.clear();$('q').value='';$('maks').value='';$('sadeceFav').checked=false;
+  document.querySelector('input[name=mod][value=any]').checked=true;
+  chips.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed','false')});ciz()};
+ciz();
+</script>
+</body>
+</html>
