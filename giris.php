@@ -24,4 +24,5 @@ $baslik = 'Giriş'; include __DIR__ . '/includes/header.php';
   <label>Şifre</label><input type="password" name="sifre" required>
   <p><button>Giriş yap</button></p>
 </form>
+<p class="kutu"><small>Deneme hesapları — yönetici: <code>admin@tarif.local</code> / <code>Admin123!</code> · kullanıcı: <code>kullanici@tarif.local</code> / <code>Kullanici123!</code></small></p>
 <?php include __DIR__ . '/includes/footer.php';

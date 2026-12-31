@@ -1,5 +1,14 @@
 <?php
-session_start();
+// Oturum: giriş yapan kullanıcının kimliği ve rolü $_SESSION içinde tutulur
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_set_cookie_params([
+        'lifetime' => 0,
+        'path'     => '/',
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
+    session_start();
+}
 require_once __DIR__ . '/../config/db.php';
 
 function e($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }

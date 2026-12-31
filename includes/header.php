@@ -11,6 +11,7 @@
     <a href="index.php">Tarifler</a>
     <?php if (giris_yapti()): ?>
       <a href="tarif_form.php">Tarif ekle</a>
+      <a href="tariflerim.php">Tariflerim</a>
       <a href="favoriler.php">Favorilerim</a>
       <?php if (admin_mi()): ?><a href="admin.php">Kullanıcılar</a><a href="malzemeler.php">Malzemeler</a><?php endif; ?>
       <a href="cikis.php">Çıkış (<?= e($_SESSION['ad']) ?>)</a>

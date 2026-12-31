@@ -1,5 +1,6 @@
 <?php
-// Veritabanı bağlantısı (PDO) – kendi ortamınıza göre düzenleyin
+// Veritabanı Tasarımı (PDO): bağlantı PDO ile kurulur, sorgular prepared statement kullanır.
+// Kendi ortamınıza göre kullanıcı adı / şifreyi düzenleyin.
 $dsn  = 'mysql:host=localhost;dbname=tarif_sitesi;charset=utf8mb4';
 $user = 'root';
 $pass = '';

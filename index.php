@@ -12,7 +12,7 @@ if ($sec) {
     $eslesenSql = "COALESCE(SUM(tm.malzeme_id IN ($ph)), 0)";
     $params = $sec;
 }
-$sql = "SELECT t.id, t.baslik, t.aciklama, t.sure, t.porsiyon, k.kullanici_adi,
+$sql = "SELECT t.id, t.kullanici_id, t.baslik, t.aciklama, t.sure, t.porsiyon, k.kullanici_adi,
                COUNT(tm.malzeme_id) AS toplam, $eslesenSql AS eslesen,
                COALESCE(SUM(tm.gram * m.kalori_100g / 100), 0) / t.porsiyon AS kalori
         FROM tarifler t
@@ -21,7 +21,7 @@ $sql = "SELECT t.id, t.baslik, t.aciklama, t.sure, t.porsiyon, k.kullanici_adi,
         LEFT JOIN malzemeler m ON m.id = tm.malzeme_id
         WHERE 1=1";
 if ($q !== '') { $sql .= ' AND t.baslik LIKE ?'; $params[] = '%' . $q . '%'; }
-$sql .= ' GROUP BY t.id, k.kullanici_adi';
+$sql .= ' GROUP BY t.id, t.kullanici_id, k.kullanici_adi';
 // Takma adlar (toplam, eslesen, kalori) dış sorguda sütun gibi kullanılır
 $sql = 'SELECT * FROM (' . $sql . ') x';
 $kosul = [];
@@ -67,6 +67,15 @@ $baslik = 'Tarifler'; include __DIR__ . '/includes/header.php';
     <span class="etiket"><?= (int)$t['porsiyon'] ?> kişilik</span>
     <?php if ($sec): ?><span class="etiket"><?= (int)$t['eslesen'] ?>/<?= (int)$t['toplam'] ?> malzeme elinizde</span><?php endif; ?>
     <p><small>Paylaşan: <?= e($t['kullanici_adi']) ?></small></p>
+    <?php if (giris_yapti() && ((int)$t['kullanici_id'] === (int)$_SESSION['uid'] || admin_mi())): ?>
+      <p class="satir">
+        <a class="dugme ikincil" href="tarif_form.php?id=<?= (int)$t['id'] ?>">Düzenle</a>
+        <form method="post" action="tarif_sil.php" onsubmit="return confirm('Bu tarif silinsin mi?')"><?= csrf_alan() ?>
+          <input type="hidden" name="id" value="<?= (int)$t['id'] ?>">
+          <button class="tehlike">Sil</button>
+        </form>
+      </p>
+    <?php endif; ?>
   </div>
 <?php endforeach; ?>
 </div>

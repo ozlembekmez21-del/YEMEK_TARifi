@@ -8,24 +8,27 @@ PHP (PDO) + MySQL ile yazılmış tarif paylaşım sitesi. Eldeki malzemelere g�
 ## İçindekiler
 
 0. [Giriş ve Bildirim Notu](#giriş-ve-bildirim-notu)
-1. [Özellikler](#özellikler)
-2. [Değerlendirme kriterlerinin karşılanması](#değerlendirme-kriterlerinin-karşılanması)
-3. [Kullanılan teknolojiler](#kullanılan-teknolojiler)
-4. [Kurulum](#kurulum)
-5. [Veritabanı tasarımı](#veritabanı-tasarımı)
-6. [Roller ve yetkiler](#roller-ve-yetkiler)
-7. [Güvenlik önlemleri](#güvenlik-önlemleri)
-8. [Klasör yapısı](#klasör-yapısı)
-9. [Ekran görüntüleri](#ekran-görüntüleri)
-10. [Sık karşılaşılan sorunlar](#sık-karşılaşılan-sorunlar)
+1. [Veritabanı Tasarımı (PDO)](#veritabanı-tasarımı-pdo)
+2. [Oturum ve Yetkilendirme](#oturum-ve-yetkilendirme)
+3. [Tam CRUD İşlemleri](#tam-crud-işlemleri)
+4. [Güvenlik ve Veri Doğrulama](#güvenlik-ve-veri-doğrulama)
+5. [Özellikler](#özellikler)
+6. [Kullanılan teknolojiler](#kullanılan-teknolojiler)
+7. [Kurulum](#kurulum)
+8. [Roller ve yetkiler](#roller-ve-yetkiler)
+9. [Klasör yapısı](#klasör-yapısı)
+10. [Ekran görüntüleri](#ekran-görüntüleri)
+11. [Sık karşılaşılan sorunlar](#sık-karşılaşılan-sorunlar)
 
 ## Giriş ve Bildirim Notu
 
 **Değerlendirme yapacak kişi için not:**
 
-- Uygulama PHP + MySQL gerektirdiği için GitHub Pages'te çalışmaz. Pages adresinde projenin tanıtımı ve tarayıcıda çalışan bir demosu (malzemeye göre arama, kalori filtresi, favoriler) vardır. Tam sürüm [Kurulum](#kurulum) adımlarıyla yerelde (XAMPP) çalıştırılır; giriş sayfası `http://localhost/tarif-sitesi/giris.php` adresindedir.
+- Uygulama PHP + MySQL gerektirdiği için GitHub Pages'te çalışmaz. Pages adresinde projenin tanıtımı ve tarayıcıda çalışan bir demosu vardır. **Notlanan sürüm PHP + PDO + MySQL'dir.** Tam sürüm [Kurulum](#kurulum) adımlarıyla yerelde (XAMPP) çalıştırılır; giriş sayfası `http://localhost/tarif-sitesi/giris.php` adresindedir.
 - **Yönetici (admin) girişi:** `admin@tarif.local` / `Admin123!`
-- **Kullanıcı girişi:** `Kayıt ol` sayfasından hesap oluşturulur; yeni hesaplar her zaman `kullanici` rolünü alır. Admin menüleri (Kullanıcılar, Malzemeler) bu rolde görünmez ve `admin.php` adresi yazılsa bile "yalnızca yöneticiler erişebilir" yanıtı döner.
+- **Kullanıcı girişi:** `kullanici@tarif.local` / `Kullanici123!`  
+  İsterseniz `Kayıt ol` sayfasından da hesap açılır; yeni hesaplar her zaman `kullanici` rolünü alır. Admin menüleri (Kullanıcılar, Malzemeler) bu rolde görünmez ve `admin.php` adresi yazılsa bile "yalnızca yöneticiler erişebilir" yanıtı döner.
+- Kullanıcı hesabıyla **Tariflerim** sayfasından kendi tarifini ekleyebilir, düzenleyebilir, silebilir. Başkasının tarifini düzenlemeye çalışırsa sunucu 403 döner.
 - Güvenlik gereği yönetici şifresi yayına almadan önce değiştirilmelidir.
 
 **Sitenin gösterdiği bildirim mesajları** (işlem sonrası sayfanın üstünde yeşil bilgi kutusu, hata durumunda kırmızı kutu):
@@ -37,6 +40,7 @@ PHP (PDO) + MySQL ile yazılmış tarif paylaşım sitesi. Eldeki malzemelere g�
 | Kayıt | "Kayıt tamamlandı. Giriş yapabilirsiniz." |
 | Tarif ekleme/güncelleme | "Tarif kaydedildi." |
 | Tarif silme | "Tarif silindi." |
+| Tariflerim (boş) | "Henüz tarifiniz yok." |
 | Favori | "Favorilere eklendi." / "Favorilerden çıkarıldı." |
 | Admin işlemleri | "Rol güncellendi.", "Kullanıcı ve tarifleri silindi.", "Malzeme kaydedildi.", "Malzeme silindi." |
 | Form hatası | Hatalı alanlar kırmızı kutuda madde madde listelenir. |
@@ -46,20 +50,10 @@ PHP (PDO) + MySQL ile yazılmış tarif paylaşım sitesi. Eldeki malzemelere g�
 - **Malzemeye göre arama:** Elinizdeki malzemeleri işaretleyin; tarifler eşleşme oranına göre sıralanır veya yalnızca elinizdekilerle yapılabilenler listelenir.
 - **Kalori bilgisi:** Her tarifin kalorisi, malzeme gramı × malzemenin 100 g kalorisi ile hesaplanır (toplam ve porsiyon başına). Listede maksimum kaloriye göre filtrelenebilir.
 - **Favoriler:** Giriş yapan kullanıcılar tarifleri favorilerine ekleyip çıkarabilir, "Favorilerim" sayfasında görür.
-- **Tarif paylaşımı:** Kullanıcılar tarif ekler, düzenler, siler. Listede olmayan malzeme tarif formundan eklenebilir.
+- **Tarif paylaşımı (CRUD):** Kullanıcılar tarif ekler, listeler, düzenler, siler. Kendi kayıtları **Tariflerim** sayfasındadır. Listede olmayan malzeme tarif formundan eklenebilir.
 - **Yönetim:** Admin kullanıcı rollerini, kullanıcıları ve malzemeleri yönetir; her tarifi düzenleyip silebilir.
 
-## Değerlendirme kriterlerinin karşılanması
-
-| Kriter | Karşılandığı yer |
-|---|---|
-| Veritabanı tasarımı (PDO) | [1. Veritabanı Tasarımı (PDO)](#1-veritabanı-tasarımı-pdo) |
-| Oturum ve yetkilendirme | [2. Oturum ve Yetkilendirme](#2-oturum-ve-yetkilendirme) |
-| Tam CRUD işlemleri | [3. Tam CRUD İşlemleri](#3-tam-crud-i̇şlemleri) |
-| Güvenlik ve veri doğrulama | [4. Güvenlik ve Veri Doğrulama](#4-güvenlik-ve-veri-doğrulama) |
-| GitHub teslimi ve dokümantasyon | Kaynak kodlar, `database.sql` ve ekran görüntülü bu README bu depodadır; tanıtım sayfası GitHub Pages ile yayınlanır. |
-
-### 1. Veritabanı Tasarımı (PDO)
+## Veritabanı Tasarımı (PDO)
 
 **Bağlantı** (`config/db.php`): PDO ile kurulur, hatalar istisna olarak yakalanır, gerçek prepared statement kullanılır.
 
@@ -83,7 +77,7 @@ $pdo = new PDO('mysql:host=localhost;dbname=tarif_sitesi;charset=utf8mb4', $user
 
 İlişkiler: `kullanicilar` 1—N `tarifler`; `tarifler` N—N `malzemeler` (`tarif_malzemeler` üzerinden); `kullanicilar` N—N `tarifler` (`favoriler` üzerinden). Şema ve örnek veri `database.sql` dosyasındadır.
 
-### 2. Oturum ve Yetkilendirme
+## Oturum ve Yetkilendirme
 
 - **Oturum:** `includes/functions.php` içinde `session_start()` ile başlar; giriş yapan kullanıcının `uid`, `ad` ve `rol` bilgisi `$_SESSION` içinde tutulur.
 - **Giriş** (`giris.php`): E-posta ile kullanıcı bulunur, `password_verify()` ile doğrulanır, başarılıysa `session_regenerate_id(true)` çağrılır (oturum sabitleme saldırısına karşı).
@@ -92,12 +86,12 @@ $pdo = new PDO('mysql:host=localhost;dbname=tarif_sitesi;charset=utf8mb4', $user
 - **İki rol:** `admin` ve `kullanici`.
 - **Erişim kontrolü:** `giris_zorunlu()` giriş yapmamış kullanıcıyı `giris.php`'ye yönlendirir; `admin_zorunlu()` admin olmayanlara 403 döndürür. Tarifi düzenleme/silme yalnızca sahibine veya admin'e açıktır (sunucu tarafında kontrol edilir; menüde düğmenin gizlenmesine güvenilmez).
 
-### 3. Tam CRUD İşlemleri
+## Tam CRUD İşlemleri
 
 | İşlem | Dosya | SQL |
 |---|---|---|
 | **Create** (ekleme) | `tarif_form.php` | `INSERT INTO tarifler`, malzemeler için `INSERT INTO tarif_malzemeler` |
-| **Read** (listeleme/filtreleme) | `index.php`, `tarif.php`, `favoriler.php` | `SELECT` + `JOIN` + `GROUP BY`; ada, kaloriye ve eldeki malzemelere göre filtre |
+| **Read** (listeleme/filtreleme) | `index.php`, `tarif.php`, `tariflerim.php`, `favoriler.php` | `SELECT` + `JOIN` + `GROUP BY`; ada, kaloriye ve eldeki malzemelere göre filtre |
 | **Update** (güncelleme) | `tarif_form.php?id=` | `UPDATE tarifler`; malzeme satırları silinip yeniden eklenir |
 | **Delete** (silme) | `tarif_sil.php` | `DELETE FROM tarifler` (bağlı malzeme ve favori kayıtları CASCADE ile silinir) |
 
@@ -105,7 +99,7 @@ $pdo = new PDO('mysql:host=localhost;dbname=tarif_sitesi;charset=utf8mb4', $user
 - Admin için ek CRUD: `malzemeler.php` (malzeme ekle/güncelle/sil) ve `admin.php` (rol değiştir, kullanıcı sil).
 - Silme ve favori işlemleri yalnızca POST ile çalışır ve CSRF jetonu ister.
 
-### 4. Güvenlik ve Veri Doğrulama
+## Güvenlik ve Veri Doğrulama
 
 | Tehdit | Önlem |
 |---|---|
@@ -133,27 +127,15 @@ Geçersiz girişte form, girilen değerlerle birlikte hata listesiyle yeniden g�
 
 ## Kullanılan teknolojiler
 
-PHP 8 · PDO · MySQL/MariaDB · oturum (SESSION) · HTML/CSS. Tanıtım ve demo sayfası için HTML, CSS ve JavaScript.
+PHP 7.4+ · PDO · MySQL/MariaDB · oturum (SESSION) · HTML/CSS. Tanıtım ve demo sayfası için HTML, CSS ve JavaScript.
 
 ## Kurulum
 
-1. Projeyi XAMPP/WAMP `htdocs` klasörüne (ör. `htdocs/tarif-sitesi`) veya PHP destekli bir sunucuya kopyalayın (PHP 8.0+, MySQL/MariaDB).
+1. Projeyi XAMPP/WAMP `htdocs` klasörüne (ör. `htdocs/tarif-sitesi`) veya PHP destekli bir sunucuya kopyalayın (PHP 7.4+, MySQL/MariaDB).
 2. XAMPP Control Panel'den **Apache** ve **MySQL**'i başlatın.
 3. `http://localhost/phpmyadmin` adresinde **SQL** sekmesine `database.sql` içeriğini yapıştırın veya **İçe Aktar** ile `database.sql` dosyasını yükleyin (`tarif_sitesi` veritabanını oluşturur, örnek veri ekler).
 4. `config/db.php` içindeki kullanıcı adı/şifreyi kendi ortamınıza göre düzenleyin (XAMPP varsayılanı: `root`, şifresiz).
 5. Tarayıcıdan `http://localhost/tarif-sitesi/` adresini açın.
-
-## Veritabanı tasarımı
-
-Ayrıntılı tablo açıklaması [1. Veritabanı Tasarımı (PDO)](#1-veritabanı-tasarımı-pdo) bölümündedir.
-
-```
-kullanicilar (id, kullanici_adi, email, sifre, rol)
-tarifler (id, kullanici_id, baslik, aciklama, yapilis, porsiyon, sure)
-malzemeler (id, ad, kalori_100g)
-tarif_malzemeler (tarif_id, malzeme_id, gram)
-favoriler (kullanici_id, tarif_id)
-```
 
 ## Roller ve yetkiler
 
@@ -166,10 +148,6 @@ favoriler (kullanici_id, tarif_id)
 | Başkasının tarifini düzenleme/silme | – | – | ✔ |
 | Kullanıcı rolü değiştirme/silme, malzeme yönetimi | – | – | ✔ |
 
-## Güvenlik önlemleri
-
-Önlemler ve doğrulama kuralları [4. Güvenlik ve Veri Doğrulama](#4-güvenlik-ve-veri-doğrulama) bölümünde tablo hâlinde verilmiştir.
-
 ## Klasör yapısı
 
 ```
@@ -180,6 +158,7 @@ index.php            Tarif listesi + filtreler (malzeme, kalori, ad)
 tarif.php            Tarif detayı, kalori tablosu, favori düğmesi
 tarif_form.php       Tarif ekleme / güncelleme
 tarif_sil.php        Tarif silme
+tariflerim.php       Giriş yapan kullanıcının tarif listesi (CRUD)
 favori.php, favoriler.php
 giris.php, kayit.php, cikis.php
 admin.php            Kullanıcı rolleri / silme (admin)
@@ -197,6 +176,10 @@ docs/index.html      GitHub Pages tanıtım ve demo sayfası
 | Tarif ekleme formu | Admin paneli |
 |---|---|
 | ![Tarif ekleme formu](docs/form.png) | ![Admin paneli](docs/admin.png) |
+
+| Giriş sayfası | Tariflerim (CRUD) |
+|---|---|
+| ![Giriş sayfası](docs/giris.png) | ![Tariflerim](docs/tariflerim.png) |
 
 ## Sık karşılaşılan sorunlar
 

@@ -50,8 +50,10 @@ CREATE TABLE favoriler (
 ) ENGINE=InnoDB;
 
 -- Yönetici: admin@tarif.local / Admin123!
+-- Kullanıcı: kullanici@tarif.local / Kullanici123!
 INSERT INTO kullanicilar (kullanici_adi,email,sifre,rol) VALUES
-('admin','admin@tarif.local','$2b$12$l0J5I.3KoKUHRrdMOonauOvhl8PtK9S3PXnE.Q9yxDCwMvsM.TGFy','admin');
+('admin','admin@tarif.local','$2b$12$l0J5I.3KoKUHRrdMOonauOvhl8PtK9S3PXnE.Q9yxDCwMvsM.TGFy','admin'),
+('kullanici','kullanici@tarif.local','$2y$10$9RjoBC820OpNdXyJhQKsU.B37FuwSqXdOd8LACGPs2xjmzx7r/Gey','kullanici');
 
 INSERT INTO malzemeler (id,ad,kalori_100g) VALUES
 (1,'Yumurta',143),(2,'Domates',18),(3,'Soğan',40),(4,'Zeytinyağı',884),(5,'Un',364),
@@ -62,10 +64,12 @@ INSERT INTO tarifler (id,kullanici_id,baslik,aciklama,yapilis,porsiyon,sure) VAL
 (1,1,'Menemen','Kahvaltıların klasiği.','Soğan ve biberi zeytinyağında kavurun. Domatesleri ekleyip suyunu çekene kadar pişirin. Yumurtaları kırıp karıştırmadan veya hafifçe karıştırarak pişirin.',2,15),
 (2,1,'Mercimek çorbası','Doyurucu ve hafif.','Soğan, patates ve salçayı yağda kavurun. Mercimeği ekleyip 6 su bardağı su ile yumuşayana kadar pişirin. Blenderdan geçirin.',4,35),
 (3,1,'Tavuklu pilav','Pratik ana yemek.','Tavuğu küp doğrayıp soğanla kavurun. Yıkanmış pirinci ekleyin, 2 kat sıcak su ile kısık ateşte demlenmeye bırakın.',3,40),
-(4,1,'Peynirli makarna','Hızlı akşam yemeği.','Makarnayı haşlayıp süzün. Süt ve ezilmiş peynirle düşük ateşte karıştırarak sosu oluşturun.',3,20);
+(4,1,'Peynirli makarna','Hızlı akşam yemeği.','Makarnayı haşlayıp süzün. Süt ve ezilmiş peynirle düşük ateşte karıştırarak sosu oluşturun.',3,20),
+(5,2,'Patatesli omlet','Kullanıcı hesabının örnek tarifi.','Patates ve soğanı yağda yumuşayana kadar kavurun. Çırpılmış yumurtayı ekleyip iki yüzünü de pişirin.',2,20);
 
 INSERT INTO tarif_malzemeler (tarif_id,malzeme_id,gram) VALUES
 (1,1,150),(1,2,200),(1,14,80),(1,4,15),
 (2,12,150),(2,3,80),(2,11,100),(2,4,20),(2,13,15),
 (3,7,300),(3,8,200),(3,4,15),(3,3,60),
-(4,9,250),(4,10,120),(4,6,100);
+(4,9,250),(4,10,120),(4,6,100),
+(5,1,200),(5,11,200),(5,3,50),(5,4,15);
